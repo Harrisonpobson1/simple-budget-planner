@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simple Budget Planner</title>
+<style>
+body{font-family:Arial;background:#ecfdf5;padding:30px}
+main{max-width:500px;margin:auto;background:white;padding:25px;border-radius:12px}
+input,select,button{width:100%;padding:12px;margin:8px 0;box-sizing:border-box}
+button{background:#047857;color:white;border:0;cursor:pointer}
+li{padding:12px;background:#d1fae5;margin:10px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>Simple Budget Planner</h1>
+<input id="title" placeholder="Transaction name">
+<input id="amount" type="number" min="0" step="0.01" placeholder="Amount">
+<select id="type">
+<option value="income">Income</option>
+<option value="expense">Expense</option>
+</select>
+<button id="add">Add Transaction</button>
+<h2 id="income">Income: 0.00</h2>
+<h2 id="expenses">Expenses: 0.00</h2>
+<h2 id="balance">Balance: 0.00</h2>
+<ul id="list"></ul>
+</main>
+<script>
+const titleInput=document.getElementById("title");
+const amountInput=document.getElementById("amount");
+const type=document.getElementById("type");
+const list=document.getElementById("list");
+let records=JSON.parse(localStorage.getItem("budgetRecords")||"[]");
+
+function save(){
+localStorage.setItem("budgetRecords",JSON.stringify(records));
+render();
+}
+function render(){
+list.innerHTML="";
+let income=0,expenses=0;
+records.forEach((r,i)=>{
+if(r.type==="income")income+=r.amount;
+else expenses+=r.amount;
+const li=document.createElement("li");
+li.textContent=r.title+" — "+r.type+" — "+r.amount.toFixed(2)+" ";
+const btn=document.createElement("button");
+btn.textContent="Delete";
+btn.onclick=()=>{
+records.splice(i,1);
+save();
+};
+li.append(btn);
+list.append(li);
+});
+document.getElementById("income").textContent="Income: "+income.toFixed(2);
+document.getElementById("expenses").textContent="Expenses: "+expenses.toFixed(2);
+document.getElementById("balance").textContent="Balance: "+(income-expenses).toFixed(2);
+}
+document.getElementById("add").onclick=()=>{
+const name=titleInput.value.trim();
+const amount=Number(amountInput.value);
+if(!name||amountInput.value===""||!Number.isFinite(amount)||amount<=0)return;
+records.push({title:name,amount,type:type.value});
+titleInput.value="";
+amountInput.value="";
+save();
+};
+render();
+</script>
+</main>
+</body>
+</html>
