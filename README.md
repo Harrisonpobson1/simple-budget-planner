@@ -10,3 +10,5 @@ A simple tool for planning monthly budgets.
 
 ## Purpose
 To help users manage their budgets.
+## Usage
+Enter your income and planned expenses to organize your budget.
