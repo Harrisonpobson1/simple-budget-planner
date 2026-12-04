@@ -12,3 +12,5 @@ A simple tool for planning monthly budgets.
 To help users manage their budgets.
 ## Usage
 Enter your income and planned expenses to organize your budget.
+## Example
+Plan a monthly budget with $1000 income and $700 expenses.
