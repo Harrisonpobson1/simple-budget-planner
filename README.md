@@ -14,3 +14,5 @@ To help users manage their budgets.
 Enter your income and planned expenses to organize your budget.
 ## Example
 Plan a monthly budget with $1000 income and $700 expenses.
+## Project Goals
+Encourage organized personal budget planning.
