@@ -19,3 +19,5 @@ Encourage organized personal budget planning.
 ## Key Benefits
 - Organized budget records
 - Better expense planning
+## Future Improvements
+- Add monthly budget comparisons.
