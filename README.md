@@ -21,3 +21,5 @@ Encourage organized personal budget planning.
 - Better expense planning
 ## Future Improvements
 - Add monthly budget comparisons.
+## Usage Tips
+Review planned expenses regularly.
