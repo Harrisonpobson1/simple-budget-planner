@@ -23,3 +23,5 @@ Encourage organized personal budget planning.
 - Add monthly budget comparisons.
 ## Usage Tips
 Review planned expenses regularly.
+## Testing Checklist
+- [ ] Check remaining budget calculations.
